@@ -1,0 +1,28 @@
+# Java / Maven
+target/
+*.class
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Secrets et configurations locales
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log

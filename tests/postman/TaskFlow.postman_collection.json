@@ -1,0 +1,12 @@
+{
+ "info":{"name":"TaskFlow REST API","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+ "variable":[{"key":"baseUrl","value":"http://localhost:8081"},{"key":"token","value":""},{"key":"taskId","value":""}],
+ "item":[
+  {"name":"Register","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/auth/register","body":{"mode":"raw","raw":"{\"name\":\"Eya\",\"email\":\"eya@example.com\",\"password\":\"TaskFlow123!\"}","options":{"raw":{"language":"json"}}}}},
+  {"name":"Login","event":[{"listen":"test","script":{"exec":["const j=pm.response.json(); if(j.token) pm.collectionVariables.set('token',j.token);"]}}],"request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/auth/login","body":{"mode":"raw","raw":"{\"email\":\"eya@example.com\",\"password\":\"TaskFlow123!\"}","options":{"raw":{"language":"json"}}}}},
+  {"name":"List tasks","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/taches"}},
+  {"name":"Create task","event":[{"listen":"test","script":{"exec":["const j=pm.response.json(); if(j.id) pm.collectionVariables.set('taskId',j.id);"]}}],"request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/taches","body":{"mode":"raw","raw":"{\"titre\":\"Réviser SOA\",\"description\":\"Tester SOAP et REST\",\"priorite\":\"HAUTE\",\"dateEcheance\":\"2026-12-05\"}","options":{"raw":{"language":"json"}}}}},
+  {"name":"Complete task","request":{"method":"PATCH","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/taches/{{taskId}}"}},
+  {"name":"Delete task","request":{"method":"DELETE","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":"{{baseUrl}}/taches/{{taskId}}"}}
+ ]
+}

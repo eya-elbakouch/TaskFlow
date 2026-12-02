@@ -1,0 +1,5 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://soap.taskflow.tn/">
+ <soapenv:Header/><soapenv:Body>
+  <tns:niveauUrgence><arg0>HAUTE</arg0><arg1>2026-12-03</arg1></tns:niveauUrgence>
+ </soapenv:Body>
+</soapenv:Envelope>
